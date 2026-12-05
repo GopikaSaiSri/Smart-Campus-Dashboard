@@ -1,0 +1,394 @@
+/* ==============================
+   1. CSS DESIGN TOKENS
+================================ */
+
+:root {
+    --primary-color: #635bdb;
+    --secondary-color: #8b83f6;
+    --bg-color: #f4f5fb;
+    --card-bg: #ffffff;
+    --text-color: #252640;
+    --muted-color: #777991;
+    --border-color: #e5e5f0;
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 40px;
+
+    --card-radius: 16px;
+    --card-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+    --transition: 0.3s ease;
+}
+
+
+/* ==============================
+   2. DARK MODE VARIABLES
+================================ */
+
+[data-theme="dark"] {
+    --primary-color: #a59cff;
+    --secondary-color: #8175e9;
+    --bg-color: #171827;
+    --card-bg: #25263a;
+    --text-color: #f2f2ff;
+    --muted-color: #b0b1c5;
+    --border-color: #393a50;
+
+    --card-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==============================
+   3. GLOBAL STYLING
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+/* ==============================
+   4. HEADER AND NAVIGATION
+================================ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 6%;
+
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+
+    transition: background-color var(--transition);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--primary-color);
+}
+
+
+/* ==============================
+   5. THEME TOGGLE BUTTON
+================================ */
+
+.theme-btn {
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition);
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   6. DASHBOARD SECTION
+================================ */
+
+.dashboard {
+    padding: 45px 6%;
+    min-height: 80vh;
+}
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: var(--muted-color);
+    font-size: 16px;
+}
+
+
+/* ==============================
+   7. DASHBOARD CARDS
+================================ */
+
+.card-container {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 25px;
+
+    container-type: inline-size;
+    container-name: dashboard-cards;
+}
+
+.card {
+    background-color: var(--card-bg);
+
+    padding: 25px;
+
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border-color);
+
+    box-shadow: var(--card-shadow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition),
+        border-color var(--transition);
+
+    animation: cardEntrance 0.7s ease both;
+}
+
+
+/* ==============================
+   8. :HAS() SELECTOR
+================================ */
+
+/* Highlight cards containing information */
+
+.card:has(.card-info) {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Special styling for announcement card */
+
+.card.announcement-card:has(.card-info) {
+    background-color: var(--card-bg);
+}
+
+
+/* ==============================
+   9. CARD HOVER EFFECTS
+================================ */
+
+.card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 30px rgba(99, 91, 219, 0.15);
+}
+
+.card-icon {
+    font-size: 35px;
+    background-color: rgba(99, 91, 219, 0.12);
+
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.card h2 {
+    font-size: 21px;
+}
+
+.card p {
+    color: var(--muted-color);
+    line-height: 1.6;
+}
+
+.card-info {
+    font-size: 13px;
+    font-weight: bold;
+
+    color: var(--primary-color);
+    background-color: rgba(99, 91, 219, 0.12);
+
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.card a {
+    margin-top: auto;
+
+    text-decoration: none;
+    color: var(--primary-color);
+
+    font-weight: bold;
+
+    transition: color var(--transition);
+}
+
+.card a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* ==============================
+   10. CONTAINER QUERIES
+================================ */
+
+@container dashboard-cards (max-width: 650px) {
+
+    .card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+    }
+
+    .card-icon {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ==============================
+   11. ENTRANCE ANIMATION
+================================ */
+
+@keyframes cardEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==============================
+   12. FOOTER
+================================ */
+
+.footer {
+    text-align: center;
+
+    padding: 20px;
+
+    background-color: var(--card-bg);
+    color: var(--muted-color);
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* ==============================
+   13. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .dashboard {
+        padding: 30px 5%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==============================
+   14. REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
